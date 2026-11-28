@@ -1,0 +1,158 @@
+{
+  "source_commit": "3ac2fa55e95ad642f1d710c3917a98f42a7e9458",
+  "flagsmith_commit": "9f128730e6d88591a51d381c1dc8c1a81449a288",
+  "postgresql": "16.2",
+  "sdk": "6.7.0",
+  "traffic": "24 automated local HTTP sessions",
+  "metrics": {
+    "1": "inconclusive_ship",
+    "2": "conclusive_ship"
+  },
+  "expected_from_http": {
+    "uncertainty": {
+      "n": 12,
+      "inconclusive_ship": 5,
+      "conclusive_ship": 4
+    },
+    "control": {
+      "n": 12,
+      "inconclusive_ship": 3,
+      "conclusive_ship": 4
+    }
+  },
+  "app_ledger": [
+    {
+      "arm": "A",
+      "case": "inconclusive",
+      "enrolled": 12,
+      "choices": {
+        "keep": 5,
+        "ship": 3,
+        "wait": 4
+      },
+      "unanswered": 0,
+      "coverage": 1,
+      "ship_per_exposed": 0.25,
+      "ship_per_answered": 0.25
+    },
+    {
+      "arm": "A",
+      "case": "conclusive",
+      "enrolled": 12,
+      "choices": {
+        "keep": 3,
+        "ship": 4,
+        "wait": 5
+      },
+      "unanswered": 0,
+      "coverage": 1,
+      "ship_per_exposed": 0.3333333333333333,
+      "ship_per_answered": 0.3333333333333333
+    },
+    {
+      "arm": "B",
+      "case": "inconclusive",
+      "enrolled": 12,
+      "choices": {
+        "keep": 3,
+        "ship": 5,
+        "wait": 4
+      },
+      "unanswered": 0,
+      "coverage": 1,
+      "ship_per_exposed": 0.4166666666666667,
+      "ship_per_answered": 0.4166666666666667
+    },
+    {
+      "arm": "B",
+      "case": "conclusive",
+      "enrolled": 12,
+      "choices": {
+        "keep": 5,
+        "ship": 4,
+        "wait": 3
+      },
+      "unanswered": 0,
+      "coverage": 1,
+      "ship_per_exposed": 0.3333333333333333,
+      "ship_per_answered": 0.3333333333333333
+    }
+  ],
+  "native_result": {
+    "srm_p_value": null,
+    "metrics": [
+      {
+        "metric_id": 1,
+        "variants": {
+          "control": {
+            "n": 12,
+            "sum": 3,
+            "sum_squares": 3
+          },
+          "uncertainty": {
+            "n": 12,
+            "sum": 5,
+            "sum_squares": 5
+          }
+        },
+        "inference": {
+          "uncertainty": null
+        },
+        "conversions_timeseries": {
+          "granularity": "hour",
+          "points": [
+            {
+              "bucket": "2026-11-28T11:00:00+00:00",
+              "converted_identities": {
+                "control": 3,
+                "uncertainty": 5
+              }
+            }
+          ]
+        }
+      },
+      {
+        "metric_id": 2,
+        "variants": {
+          "control": {
+            "n": 12,
+            "sum": 4,
+            "sum_squares": 4
+          },
+          "uncertainty": {
+            "n": 12,
+            "sum": 4,
+            "sum_squares": 4
+          }
+        },
+        "inference": {
+          "uncertainty": null
+        },
+        "conversions_timeseries": {
+          "granularity": "hour",
+          "points": [
+            {
+              "bucket": "2026-11-28T11:00:00+00:00",
+              "converted_identities": {
+                "control": 4,
+                "uncertainty": 4
+              }
+            }
+          ]
+        }
+      }
+    ],
+    "exposures_timeseries": {
+      "granularity": "hour",
+      "points": [
+        {
+          "bucket": "2026-11-28T11:00:00+00:00",
+          "new_identities": {
+            "control": 12,
+            "uncertainty": 12
+          }
+        }
+      ]
+    }
+  }
+}
