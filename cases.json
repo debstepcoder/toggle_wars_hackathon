@@ -1,0 +1,32 @@
+[
+  {
+    "id": "inconclusive",
+    "control": [
+      247,
+      75
+    ],
+    "variant": [
+      255,
+      89
+    ],
+    "lift": 14.9,
+    "low": -14.1,
+    "high": 44,
+    "chance": 84.3
+  },
+  {
+    "id": "conclusive",
+    "control": [
+      300,
+      90
+    ],
+    "variant": [
+      300,
+      135
+    ],
+    "lift": 50,
+    "low": 17.9,
+    "high": 82.1,
+    "chance": 99.9
+  }
+]

@@ -1,0 +1,5 @@
+.env*
+.setup.*
+*.sqlite*
+__pycache__/
+.deps/

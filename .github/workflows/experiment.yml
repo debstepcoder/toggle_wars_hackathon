@@ -1,0 +1,22 @@
+name: Review experiment
+on: [push, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  experiment:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check case provenance
+        run: |
+          curl -fsSLo /tmp/stats.py https://raw.githubusercontent.com/Flagsmith/flagsmith/9f128730e6d88591a51d381c1dc8c1a81449a288/api/experimentation/stats.py
+          python3 scripts/verify_cases.py /tmp/stats.py
+      - name: Start isolated simulation stack
+        run: sh start.sh Simulation
+      - name: Exercise reviewer entry point
+        run: python3 scripts/journeys.py | tee /tmp/expected.json
+      - name: Reconcile against native results
+        run: |
+          sleep 15
+          docker compose -p shipwait-simulation --env-file .env.Simulation exec -T -e EXPECTED_COUNTS="$(cat /tmp/expected.json)" flagsmith python manage.py shell < scripts/results.py

@@ -1,0 +1,8 @@
+*
+!requirements.txt
+!app.py
+!cases.json
+!templates/
+!templates/*
+!static/
+!static/*
