@@ -3,3 +3,8 @@
 !core.py
 !app.py
 !worker.py
+!example.csv
+!templates/
+!templates/*
+!static/
+!static/*

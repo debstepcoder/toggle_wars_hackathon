@@ -2,7 +2,7 @@ import json,os,sqlite3,statistics
 from collections import defaultdict
 db=sqlite3.connect("file:"+os.environ["READY_DB"]+"?mode=ro",uri=True)
 rows=db.execute("SELECT id,arm,profile,state,latency_ms,attempts,transmitted,documents FROM batches ORDER BY rowid").fetchall()
-assert len(rows)==36 and not db.execute("SELECT 1 FROM outbox WHERE sent=0").fetchone()
+assert len(rows)==int(os.environ.get('EXPECTED_EPISODES',36)) and not db.execute("SELECT 1 FROM outbox WHERE sent=0").fetchone()
 groups=defaultdict(list)
 for who,arm,profile,*sample in rows:
     groups[profile,arm].append(sample)

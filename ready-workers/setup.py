@@ -45,3 +45,7 @@ with transaction.atomic():
     server_key,_=EnvironmentAPIKey.objects.get_or_create(environment=env,name="Local import worker")
 print("WORKER_KEY="+server_key.key)
 print("REVIEW_KEY=" + env.api_key)
+
+print(f"RESULT_PATH=/project/{project.id}/environment/{env.api_key}/experiments/{exp.id}")
+ui_env,_=Environment.objects.get_or_create(project=project,name="Dashboard settings")
+print("UI_KEY="+ui_env.api_key)

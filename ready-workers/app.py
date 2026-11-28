@@ -5,8 +5,9 @@ import os
 import sqlite3
 import threading
 import time
+from pathlib import Path
 from contextlib import closing
-from flask import Flask, abort, jsonify, request
+from flask import Flask, abort, jsonify, request, render_template
 from flagsmith import Flagsmith
 import requests
 from core import on_time, parse, prepare_queue, schema, store_event, verified
@@ -36,6 +37,20 @@ def create_app():
     def flush():
         with closing(sqlite3.connect(path)) as db:
             drain(db)
+
+    @app.get("/")
+    def dashboard():
+        return render_template("dashboard.html",sample=Path(__file__).with_name("example.csv").read_text(),
+                               native=os.environ.get("FLAGSMITH_UI","http://localhost:8075"))
+
+    @app.get("/ledger")
+    def ledger():
+        with closing(sqlite3.connect(path)) as db:
+            db.row_factory=sqlite3.Row
+            rows=db.execute("""SELECT arm,profile,count(*) n,sum(state='correct') correct,
+                               avg(latency_ms) ms,sum(attempts) attempts FROM batches
+                               GROUP BY profile,arm ORDER BY profile,arm""")
+            return jsonify([dict(r) for r in rows])
 
     @app.get("/health")
     def health():

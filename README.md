@@ -1,4 +1,4 @@
-**Track 01 feature branch:** [Ready Workers — CSV import demo, reproduction and native results](ready-workers/README.md).
+**Track 01 feature branch:** [Ready Workers — both dashboards, silent video and verified experiment](ready-workers/README.md).
 
 # Ship or Wait
 

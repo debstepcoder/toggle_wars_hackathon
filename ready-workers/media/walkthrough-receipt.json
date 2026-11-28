@@ -1,0 +1,28 @@
+{
+  "arm": "B",
+  "document_attempts": 7,
+  "id": "6b9dde61-930a-4f4c-94a9-2f3d1b48af7c",
+  "latency_ms": 616.9766789971618,
+  "output": [
+    [
+      "alpha",
+      1230
+    ],
+    [
+      "bravo",
+      7
+    ],
+    [
+      "charlie",
+      105
+    ],
+    [
+      "delta",
+      20000
+    ]
+  ],
+  "profile": "document-unavailable",
+  "remote_attempts": 4,
+  "remote_transmitted": 4,
+  "state": "correct"
+}
