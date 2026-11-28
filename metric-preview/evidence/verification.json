@@ -1,0 +1,122 @@
+{
+  "traffic": "scripted only",
+  "ledger": {
+    "control": {
+      "n": 16,
+      "aov_correct": 5,
+      "aov_wrong": 8,
+      "aov_miss": 3,
+      "revenue_correct": 5,
+      "revenue_wrong": 6,
+      "revenue_miss": 5
+    },
+    "preview": {
+      "n": 10,
+      "aov_correct": 4,
+      "aov_wrong": 5,
+      "aov_miss": 1,
+      "revenue_correct": 4,
+      "revenue_wrong": 3,
+      "revenue_miss": 3
+    }
+  },
+  "metric_names": {
+    "1": "aov_correct",
+    "2": "revenue_correct"
+  },
+  "native": {
+    "srm_p_value": null,
+    "metrics": [
+      {
+        "metric_id": 1,
+        "variants": {
+          "control": {
+            "n": 16,
+            "sum": 5.0,
+            "sum_squares": 5.0
+          },
+          "preview": {
+            "n": 10,
+            "sum": 4.0,
+            "sum_squares": 4.0
+          }
+        },
+        "inference": {
+          "preview": null
+        },
+        "conversions_timeseries": {
+          "granularity": "hour",
+          "points": [
+            {
+              "bucket": "2026-11-28T11:00:00+00:00",
+              "converted_identities": {
+                "control": 5,
+                "preview": 4
+              }
+            }
+          ]
+        }
+      },
+      {
+        "metric_id": 2,
+        "variants": {
+          "control": {
+            "n": 16,
+            "sum": 5.0,
+            "sum_squares": 5.0
+          },
+          "preview": {
+            "n": 10,
+            "sum": 4.0,
+            "sum_squares": 4.0
+          }
+        },
+        "inference": {
+          "preview": null
+        },
+        "conversions_timeseries": {
+          "granularity": "hour",
+          "points": [
+            {
+              "bucket": "2026-11-28T11:00:00+00:00",
+              "converted_identities": {
+                "control": 5,
+                "preview": 4
+              }
+            }
+          ]
+        }
+      }
+    ],
+    "exposures_timeseries": {
+      "granularity": "hour",
+      "points": [
+        {
+          "bucket": "2026-11-28T11:00:00+00:00",
+          "new_identities": {
+            "control": 16,
+            "preview": 10
+          }
+        }
+      ]
+    }
+  },
+  "flagsmith_commit": "9f128730e6d88591a51d381c1dc8c1a81449a288",
+  "flagsmith_api": "2.68.0",
+  "postgresql": "16.2",
+  "python_sdk": "6.7.0",
+  "http_sessions": 24,
+  "browser": {
+    "chromium": "158.0.8127.0",
+    "sessions": [
+      "control",
+      "preview"
+    ],
+    "widths": [
+      390,
+      1280
+    ]
+  },
+  "test_date": "2026-11-28",
+  "runtime": "Direct local processes; Docker Compose startup unverified."
+}

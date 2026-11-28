@@ -1,0 +1,48 @@
+x-backend: &backend
+  image: docker.flagsmith.com/flagsmith/flagsmith:latest
+  environment:
+    DATABASE_URL: postgresql://postgres:${DB_PASSWORD:?run start.sh}@postgres:5432/flagsmith
+    DJANGO_SECRET_KEY: ${SESSION_SECRET}
+    WAREHOUSE_CREDENTIALS_SECRET: ${SESSION_SECRET}
+    ENABLE_TELEMETRY: 'false'
+    EXPERIMENTATION_ENABLED: 'true'
+    USE_POSTGRES_FOR_ANALYTICS: 'true'
+    DJANGO_ALLOWED_HOSTS: '*'
+    FLAGSMITH_DOMAIN: localhost:8079
+    TASK_RUN_METHOD: SYNCHRONOUSLY
+    LOCAL_ADMIN_PASSWORD: ${ADMIN_PASSWORD}
+services:
+  postgres:
+    image: postgres:15-alpine
+    environment:
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      POSTGRES_DB: flagsmith
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: [CMD-SHELL, pg_isready -U postgres -d flagsmith]
+      interval: 2s
+      timeout: 3s
+      retries: 60
+  migrate:
+    <<: *backend
+    command: [migrate]
+    depends_on:
+      postgres: {condition: service_healthy}
+  flagsmith:
+    <<: *backend
+    command: [serve]
+    depends_on:
+      migrate: {condition: service_completed_successfully}
+    ports: ['127.0.0.1:8079:8000']
+  review:
+    build: .
+    environment:
+      SESSION_SECRET: ${SESSION_SECRET}
+      FLAGSMITH_BASE: http://flagsmith:8000
+      FLAGSMITH_ENVIRONMENT_KEY: ${REVIEW_KEY:-}
+      REVIEW_DB: /data/reviews.sqlite
+    volumes: [reviews:/data]
+    ports: ['127.0.0.1:${REVIEW_PORT:-8080}:8080']
+volumes:
+  pgdata: {}
+  reviews: {}

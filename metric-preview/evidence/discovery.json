@@ -1,0 +1,114 @@
+{
+  "flagsmith": "9f128730e6d88591a51d381c1dc8c1a81449a288",
+  "traffic": "controlled synthetic purchase events; separate from the metric editor experiment",
+  "cases": [
+    {
+      "case": "baseline",
+      "orders_emitted": 8,
+      "order_aov": 40,
+      "arms": {
+        "control": {
+          "n": 3,
+          "occurrence": 3,
+          "count": 3,
+          "sum": 120,
+          "mean": 120
+        },
+        "uncertainty": {
+          "n": 5,
+          "occurrence": 5,
+          "count": 5,
+          "sum": 200,
+          "mean": 200
+        }
+      },
+      "enrolled": 8,
+      "occurrence": 8,
+      "count": 8,
+      "sum": 320,
+      "mean": 320,
+      "native_mean": 40
+    },
+    {
+      "case": "sparse",
+      "orders_emitted": 2,
+      "order_aov": 60,
+      "arms": {
+        "control": {
+          "n": 3,
+          "occurrence": 0,
+          "count": 0,
+          "sum": 0,
+          "mean": 0
+        },
+        "uncertainty": {
+          "n": 5,
+          "occurrence": 2,
+          "count": 2,
+          "sum": 120,
+          "mean": 120
+        }
+      },
+      "enrolled": 8,
+      "occurrence": 2,
+      "count": 2,
+      "sum": 120,
+      "mean": 120,
+      "native_mean": 15
+    },
+    {
+      "case": "frequency",
+      "orders_emitted": 16,
+      "order_aov": 70,
+      "arms": {
+        "control": {
+          "n": 3,
+          "occurrence": 3,
+          "count": 5,
+          "sum": 290,
+          "mean": 110
+        },
+        "uncertainty": {
+          "n": 5,
+          "occurrence": 5,
+          "count": 11,
+          "sum": 830,
+          "mean": 290
+        }
+      },
+      "enrolled": 8,
+      "occurrence": 8,
+      "count": 16,
+      "sum": 1120,
+      "mean": 400,
+      "native_mean": 50
+    },
+    {
+      "case": "paired",
+      "orders_emitted": 39,
+      "order_aov": 44.61538461538461,
+      "arms": {
+        "control": {
+          "n": 30,
+          "occurrence": 30,
+          "count": 30,
+          "sum": 1200,
+          "mean": 1200
+        },
+        "uncertainty": {
+          "n": 34,
+          "occurrence": 9,
+          "count": 9,
+          "sum": 540,
+          "mean": 540
+        }
+      },
+      "enrolled": 64,
+      "occurrence": 39,
+      "count": 39,
+      "sum": 1740,
+      "mean": 1740,
+      "native_mean": 27.1875
+    }
+  ]
+}

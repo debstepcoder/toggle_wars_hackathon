@@ -1,0 +1,9 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Metric Preview · Metric editor</title><link rel="stylesheet" href="{{url_for('static',filename='editor.css')}}"><header><span class="mark" aria-hidden="true">Σ</span> Metric Preview</header><main>{% if task <= 2 %}
+<p class="step">Metric editor <span> / </span> Task {{task}} of 2</p>
+<h1>{{'Average completed order value' if task==1 else 'Revenue per exposed shopper'}}</h1>
+<p class="brief">{{'Choose a formula for the average dollar value of a completed order.' if task==1 else 'Choose a formula for the revenue generated per exposed shopper, including shoppers who placed no orders.'}}</p>
+<div class="grid"><section><h2>Choose a formula</h2><form method="post" action="/save"><input type="hidden" name="task" value="{{task}}"><input type="hidden" name="csrf" value="{{session.csrf}}"><fieldset><legend class="sr">Formula</legend>
+{% for key,label,value,working in options %}<label><input required type="radio" name="formula" value="{{key}}"><span><strong>{{label}}</strong><small>{{['Purchase event average','Average of each shopper’s order values','Purchase revenue across the audience'][loop.index0]}}</small>{% if preview %}<span class="calc">{{working}} <b>= ${{'%.2f'|format(value)}}</b></span>{% endif %}</span></label>{% endfor %}
+</fieldset><button>Save metric <span aria-hidden="true">→</span></button></form></section>
+<aside><h2>Sample orders</h2><p>Five exposed shoppers · USD</p><table><thead><tr><th>Shopper</th><th>Completed orders</th></tr></thead><tbody>{% for name,orders in sample %}<tr><th>{{name}}</th><td>{% for amount in orders %}${{amount}}{{', ' if not loop.last}}{% else %}No orders{% endfor %}</td></tr>{% endfor %}</tbody></table></aside></div>
+{% else %}<p class="step">Metric editor</p><h1>Both metrics saved.</h1><p class="brief">Your two first choices have been recorded.</p>{% endif %}</main></html>
